@@ -1,0 +1,54 @@
+{
+  "label": "HACF / RM36 threshold30 sticky history",
+  "selection": "retained step-6000 checkpoint from existing evaluation manifest; not selected by performance",
+  "state_dim": 444,
+  "hidden_dim": 256,
+  "action_low": [
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0
+  ],
+  "action_order": [
+    "steering",
+    "acceleration"
+  ],
+  "action_scaling": "zero_centered_piecewise_v1",
+  "observation_schema": {
+    "name": "path100",
+    "state_dim": 444,
+    "local_path_points": 100,
+    "local_path_horizon_m": 50.0
+  },
+  "activation": "exact-erf GELU",
+  "deterministic": true,
+  "trainable_parameters": 246532,
+  "dense_multiply_accumulates": 245760,
+  "uncompressed_parameter_bytes": 986128,
+  "actor_sha256": "5f07dd4663a864c379709bb6833a1577cc480229fbee7e6b477772aa9c95ccbc",
+  "training_frequency_hz": 10.0,
+  "training_control_mapping": {
+    "human_steering_full_scale_rad": 3.490658504,
+    "agent_steering_full_scale_rad": 3.490658504,
+    "brake_full_scale": 1600.0,
+    "exclude_saturated_human_controls": true,
+    "mechanical_steering_sync": false,
+    "mechanical_steering_max_deg": 200.0,
+    "mechanical_steering_rate_deg_sec": 90.0,
+    "mechanical_steering_smoothing": 0.3
+  },
+  "source": {
+    "checkpoint": "RM36/experiments/phuoc8_threshold30_sticky_noreset_noise_resume4763_20261030_v1/20261030_174140/actor_critic_step_006000.pt",
+    "checkpoint_sha256": "7cfd108f518f3de5600bc3fe94aa4a6ee9be1910fcba0c8fc366dc31c9ca3856",
+    "evaluation_manifest": "AUTO_EVAL_COMPARISON/results/rm36_sweeps/20261201_003129_128232/manifest.json",
+    "training_steps": 6000,
+    "optimizer_updates": 915,
+    "actor_source_sha256": "19a12e02272184fd0dc551583af990bfe48249323df366480f72e741b4cb8ed6",
+    "observation_source_sha256": "a4be80a99635ef882b8461ea4d77c96b65c98b7a6f3a7c560e8244efab83ab07"
+  },
+  "runtime_scope": "frozen actor; no training or HUMAN replay filtering",
+  "target_hardware_tested": false,
+  "verification_sha256": "a4c900246974554c190e7abe47b94017f2d2dd2192763338d0cc0b2142ead8d7"
+}

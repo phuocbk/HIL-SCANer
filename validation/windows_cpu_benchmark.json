@@ -1,0 +1,20 @@
+{
+  "model": "hacf",
+  "backend": "numpy",
+  "device": "cpu",
+  "iterations": 1000,
+  "warmup": 100,
+  "latency_ms": {
+    "mean": 0.19094980042427778,
+    "median": 0.1797000877559185,
+    "p95": 0.23856506450101728,
+    "p99": 0.2985138283111155,
+    "maximum": 0.38490002043545246
+  },
+  "measurement": "batch-1 actor + input checks + host/device copies; excludes sensors/preprocessing/actuation",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "actor_sha256": "5f07dd4663a864c379709bb6833a1577cc480229fbee7e6b477772aa9c95ccbc"
+}

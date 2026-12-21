@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "device": "cpu",
+  "platform": "win32",
+  "torch": "2.6.0+cpu",
+  "numpy": "2.3.5",
+  "target_hardware_tested": false,
+  "models": {
+    "hacf": {
+      "cases": 70,
+      "max_abs_action_error": {
+        "numpy": 8.940696716308594e-08,
+        "torch": 0.0
+      },
+      "preprocessing_max_abs_error": 0.0,
+      "fixtures": "zero + 64 random normalized vectors + 5 synthetic route/LiDAR states",
+      "source_checkpoint_sha256": "7cfd108f518f3de5600bc3fe94aa4a6ee9be1910fcba0c8fc366dc31c9ca3856"
+    },
+    "hdsac": {
+      "cases": 70,
+      "max_abs_action_error": {
+        "numpy": 8.940696716308594e-08,
+        "torch": 0.0
+      },
+      "preprocessing_max_abs_error": 0.0,
+      "fixtures": "zero + 64 random normalized vectors + 5 synthetic route/LiDAR states",
+      "source_checkpoint_sha256": "ceaace80fb5e45c9ae25ea1237695a1d3c0d93b09a6c4ca1a0632d61a1297123"
+    }
+  }
+}

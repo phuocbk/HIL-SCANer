@@ -1,0 +1,54 @@
+{
+  "label": "H-DSAC baseline",
+  "selection": "retained step-6000 checkpoint from existing evaluation manifest; not selected by performance",
+  "state_dim": 444,
+  "hidden_dim": 256,
+  "action_low": [
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0
+  ],
+  "action_order": [
+    "steering",
+    "acceleration"
+  ],
+  "action_scaling": "zero_centered_piecewise_v1",
+  "observation_schema": {
+    "name": "path100",
+    "state_dim": 444,
+    "local_path_points": 100,
+    "local_path_horizon_m": 50.0
+  },
+  "activation": "exact-erf GELU",
+  "deterministic": true,
+  "trainable_parameters": 246532,
+  "dense_multiply_accumulates": 245760,
+  "uncompressed_parameter_bytes": 986128,
+  "actor_sha256": "5aea6a4037518f7e3ba9e31b88832778b575446c9953cee1f55823e930c720a3",
+  "training_frequency_hz": 10.0,
+  "training_control_mapping": {
+    "human_steering_full_scale_rad": 3.490658504,
+    "agent_steering_full_scale_rad": 3.490658504,
+    "brake_full_scale": 1600.0,
+    "exclude_saturated_human_controls": true,
+    "mechanical_steering_sync": false,
+    "mechanical_steering_max_deg": 200.0,
+    "mechanical_steering_rate_deg_sec": 90.0,
+    "mechanical_steering_smoothing": 0.3
+  },
+  "source": {
+    "checkpoint": "HDSAC_SNAPSHOT100/experiments/phuoc8_hdsac_no_calibration_old5000_to6000_v2/20261027_180357/actor_critic_step_006000.pt",
+    "checkpoint_sha256": "ceaace80fb5e45c9ae25ea1237695a1d3c0d93b09a6c4ca1a0632d61a1297123",
+    "evaluation_manifest": "AUTO_EVAL_COMPARISON/results/hdsac_sweeps/repeated_20261201_121721_281446/manifest.json",
+    "training_steps": 6000,
+    "optimizer_updates": 1065,
+    "actor_source_sha256": "19a12e02272184fd0dc551583af990bfe48249323df366480f72e741b4cb8ed6",
+    "observation_source_sha256": "a4be80a99635ef882b8461ea4d77c96b65c98b7a6f3a7c560e8244efab83ab07"
+  },
+  "runtime_scope": "frozen actor; no training or HUMAN replay filtering",
+  "target_hardware_tested": false,
+  "verification_sha256": "b90cc8b5e684d635323258e5dfc3d1741fb42cee8fc76337d1bf755592b7fa19"
+}
