@@ -10,7 +10,7 @@ from agent.route import ScenarioPolylineRoute
 
 class RuntimeTests(unittest.TestCase):
     def test_reference_outputs_and_determinism(self):
-        for model in ('hacf', 'hdsac'):
+        for model in ('hacf', 'hdsac', 'straight'):
             policy = Policy(model)
             with np.load(str(ROOT / 'models' / model / 'verification.npz'), allow_pickle=False) as data:
                 for state, expected in zip(data['observations'], data['actions']):

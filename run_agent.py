@@ -17,7 +17,7 @@ from agent.policy import Policy, ROOT, sha256
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['inspect', 'self-test', 'infer', 'benchmark'])
-    parser.add_argument('--model', choices=['hacf', 'hdsac'], default='hacf')
+    parser.add_argument('--model', choices=['hacf', 'hdsac', 'straight'], default='hacf')
     parser.add_argument('--backend', choices=['numpy', 'torch'], default='numpy')
     parser.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
     parser.add_argument('--input', help='JSON array with exactly 444 normalized observation values')

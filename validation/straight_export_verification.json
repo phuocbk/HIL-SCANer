@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "cases": 52,
+  "max_abs_action_error": {
+    "numpy": 1.9371509552001953e-07,
+    "torch": 2.384185791015625e-07
+  },
+  "torch": "2.6.0+cpu",
+  "platform": "win32",
+  "target_hardware_tested": false,
+  "source": "recorded real SCANeR observations",
+  "note": "numerical inference equivalence, not a closed-loop driving test"
+}

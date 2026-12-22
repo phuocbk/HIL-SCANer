@@ -1,13 +1,14 @@
 # HIL-SCANer — H-DSAC / HACF inference trên Jetson TX2
 
-Gói inference độc lập được tách từ dự án SCANeR hiện có. Có sẵn trọng số Actor thật của hai nhánh:
+Gói inference độc lập được tách từ dự án SCANeR hiện có. Có sẵn các trọng số Actor sau:
 
 | Tùy chọn | Model | Checkpoint |
 | --- | --- | --- |
 | `--model hacf` (mặc định) | HACF / RM36, threshold30 sticky history | Mốc 6.000 bước trong manifest đánh giá RM36 |
 | `--model hdsac` | H-DSAC baseline | Mốc 6.000 bước trong manifest đánh giá HDSAC |
+| `--model straight` | H-DSAC Actor chạy thẳng, scale lái SCANeR 200° | Actor trùng với phiên log `phuoc10/20260721_171217` |
 
-Đây là các checkpoint đã được giữ lại trong dự án, **chưa được chọn là checkpoint tốt nhất**. Đường dẫn nguồn tương đối và SHA256 nằm trong `models/<model>/manifest.json`.
+Đây là các checkpoint đã được giữ lại trong dự án, **chưa được chọn là checkpoint tốt nhất**. Đường dẫn nguồn tương đối và SHA256 nằm trong `models/<model>/manifest.json`. Với thử nghiệm đi thẳng, xem [log và hướng dẫn riêng](logs/straight/README.md): có 40 bước AUTO thành công trong SCANeR và toàn bộ phiên 52 bước để đối chiếu.
 
 **Trạng thái:** đã đối chiếu inference và tiền xử lý với code gốc trên máy Windows/CPU. Chưa đo trên TX2 và chưa tích hợp driver cảm biến/chấp hành QCar. Các lệnh dưới đây chạy Actor và benchmark; không phát lệnh động cơ. Có thể dùng trên Jetson để kiểm tra tính khả thi trước khi kết nối xe.
 
@@ -41,7 +42,7 @@ python3 run_agent.py benchmark --model hacf --iterations 2000 --output results/h
 python3 run_agent.py benchmark --model hdsac --iterations 2000 --output results/hdsac_tx2_cpu.json
 ```
 
-File ví dụ là **dữ liệu tổng hợp để kiểm tra chức năng**, không phải dữ liệu cảm biến trực tiếp. `self-test` đối chiếu 70 đầu vào/model với kết quả code gốc. Sai số có thể khác nhẹ giữa các nền tảng; sai số vượt tolerance sẽ dừng chương trình.
+File ví dụ của `hacf` và `hdsac` là **dữ liệu tổng hợp để kiểm tra chức năng**; model `straight` dùng observation đã ghi từ SCANeR. Không file nào là cảm biến QCar trực tiếp. `self-test` đối chiếu 70 đầu vào/model cho `hacf`/`hdsac`, 52 observation đã ghi cho `straight`. Sai số có thể khác nhẹ giữa các nền tảng; sai số vượt tolerance sẽ dừng chương trình.
 
 Benchmark báo median, mean, p95, p99, max, môi trường và bộ nhớ tiến trình trên Linux. Phép đo gồm kiểm tra đầu vào, Actor batch 1 và copy dữ liệu, **chưa gồm cảm biến, tiền xử lý, định vị và chấp hành**. Không suy ra tần số điều khiển toàn xe chỉ từ con số này. File kết quả không ghi đè file cũ.
 
@@ -122,6 +123,8 @@ Các checkpoint được huấn luyện ở 10 Hz. Đo vòng kín trên xe ở t
 ## 5. Kiểm chứng và tái xuất trên máy phát triển
 
 `validation/export_verification.json` ghi kết quả đối chiếu với Actor/scaling/observation gốc. Mỗi model có 70 fixture tổng hợp; kiểm tra preprocessing có 5 vị trí trên tuyến và LiDAR tổng hợp. Các kiểm tra này xác minh tính tương đương số học, không đo khả năng lái xe.
+
+Riêng `straight`, kiểm chứng 52 observation đã ghi nằm trong `validation/straight_export_verification.json`; nguồn và giới hạn của log ở `logs/straight/provenance.json`. Tái xuất bằng `python tools/export_straight.py --project /path/to/SCANeRstudio_2022`.
 
 Để tái xuất từ dự án gốc, dùng Python 3.9+ có NumPy/PyTorch trên máy phát triển:
 

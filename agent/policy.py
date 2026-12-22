@@ -19,8 +19,8 @@ def sha256(path):
 
 class Policy:
     def __init__(self, model='hacf', backend='numpy', device='cpu'):
-        if model not in ('hacf', 'hdsac'):
-            raise ValueError('model must be hacf or hdsac')
+        if model not in ('hacf', 'hdsac', 'straight'):
+            raise ValueError('model must be hacf, hdsac or straight')
         if backend not in ('numpy', 'torch'):
             raise ValueError('backend must be numpy or torch')
         if backend == 'numpy' and device != 'cpu':

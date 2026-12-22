@@ -1,0 +1,102 @@
+{
+  "source_session": "hdsac_skills/straight_path100_phuoc10_smooth_v1/20260721_171217",
+  "source_checkpoint": "hdsac_models/straight_path100_200deg_transfer/hdsac_straight_200deg.pt",
+  "exported_file_sha256": {
+    "recorded_transitions.npz": "7e5932104c852b08dbf6f59eceb1aac45980b769a8c725b05442d97a7f664b38",
+    "session_all.csv": "3b70d67b7079894f60100a76e827fe7cba60a67e31b3c5d827f8b88d16970623",
+    "episode_001_straight.csv": "067c085f611c3108e50217c685857a2f8451389fe5754e4b778efdef81d49a28"
+  },
+  "checkpoint_sha256": "1d97a444beac141b15160d2b182fae9c2a6296fc1bffacf8cd1bf7a763e8796a",
+  "chunk_sources": [
+    {
+      "path": "hdsac_skills/straight_path100_phuoc10_smooth_v1/20260721_171217/chunks/transitions_000000.npz",
+      "sha256": "30fe537862f69c475ebc9a293fc8de24baf2503fd17c4e2c64804aa4e4a416d6"
+    },
+    {
+      "path": "hdsac_skills/straight_path100_phuoc10_smooth_v1/20260721_171217/chunks/transitions_000001.npz",
+      "sha256": "d1914a2ddb23cf40e3ad653ab4f6045b74abc3f9e3a465a7c8e5ac8c949123ee"
+    }
+  ],
+  "metadata_sha256": "30878bfc4b114273c83a032372fd3fabee718d7bd490b86d3992de0a7c84eec1",
+  "episode_summary_sha256": "5a3cb1c267071cd4a364747185d1e88902d5b849fdd751895ca8d626ba18160e",
+  "nominal_frequency_hz": 10.0,
+  "completed_episode_summary": {
+    "episode_id": "1",
+    "start_time": "1784621566.572655",
+    "end_time": "1784621575.684215",
+    "duration_sec": "9.112",
+    "steps": "40",
+    "terminal_reason": "goal_region",
+    "terminated": "1",
+    "truncated": "0",
+    "success": "1",
+    "human_steps": "0",
+    "intervention_rate": "0.000000",
+    "avg_speed_kmh": "10.859",
+    "max_speed_kmh": "12.980",
+    "start_distance_to_goal_m": "29.091",
+    "end_distance_to_goal_m": "1.840",
+    "start_map_progress_m": "10.255",
+    "end_map_progress_m": "37.538",
+    "completion_ratio": "0.936734",
+    "score": "96.204",
+    "learner_update": "0",
+    "learner_environment_step": "40"
+  },
+  "simulation_only": true,
+  "real_hardware_tested": false,
+  "session_online_training_configured": true,
+  "actual_session_optimizer_updates": 0,
+  "final_actor_matches_loaded_actor": true,
+  "recorded_actions": "stochastic actor, then collector limits/speed cap; do not expect equality to deterministic mean",
+  "exported_policy": "deterministic mean actor",
+  "lane_metrics": "40 pre-action states + last next-state for episode 1; distances are full-size simulation meters",
+  "source_session_audit": [
+    {
+      "episode_id": 1,
+      "transitions": 40,
+      "trajectory_state_count": 41,
+      "max_abs_lane_gap_m": 0.336294062435627,
+      "rmse_lane_gap_m": 0.19261396089888722,
+      "max_abs_road_heading_error_deg": 1.8730294704437256,
+      "human_interventions": 0,
+      "collision_flag_rows": 0,
+      "offroad_flag_rows": 0,
+      "goal_reached": true,
+      "terminal_reason": "goal_region"
+    },
+    {
+      "episode_id": 2,
+      "transitions": 12,
+      "trajectory_state_count": 13,
+      "max_abs_lane_gap_m": 2.2176389396190643,
+      "rmse_lane_gap_m": 2.203698626615474,
+      "max_abs_road_heading_error_deg": 0.4612375656142831,
+      "human_interventions": 0,
+      "collision_flag_rows": 0,
+      "offroad_flag_rows": 1,
+      "goal_reached": false,
+      "terminal_reason": "user_stop"
+    }
+  ],
+  "caveat": "Episode 1 was selected for a successful straight reference. Episode 2 is incomplete and has offroad flags; full session retained.",
+  "route": {
+    "source": "waypoints",
+    "waypoints": "3.155629,0.291767;7.863651,0.318467;13.155468,0.348477;23.155307,0.405187;33.155147,0.461897;43.651430,0.521422",
+    "reference_csv": ""
+  },
+  "observation_schema": {
+    "name": "path100",
+    "state_dim": 444,
+    "local_path_points": 100,
+    "local_path_horizon_m": 50.0
+  },
+  "control_mapping": {
+    "human_steering_full_scale_rad": 3.490658504,
+    "agent_steering_full_scale_rad": 3.490658504,
+    "brake_full_scale": 1600.0,
+    "exclude_saturated_human_controls": true
+  },
+  "maximum_simulation_speed_kmh": 12.0,
+  "maximum_simulation_throttle": 0.25
+}

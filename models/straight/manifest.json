@@ -1,0 +1,52 @@
+{
+  "label": "H-DSAC straight-driving transfer actor (200-degree SCANeR steering mapping)",
+  "selection": "actor loaded by the retained phuoc10 straight session; identical to session final actor",
+  "state_dim": 444,
+  "hidden_dim": 256,
+  "action_low": [
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0
+  ],
+  "action_order": [
+    "steering",
+    "acceleration"
+  ],
+  "action_scaling": "symmetric_bounds_equivalent_linear_and_zero_centered",
+  "observation_schema": {
+    "name": "path100",
+    "state_dim": 444,
+    "local_path_points": 100,
+    "local_path_horizon_m": 50.0
+  },
+  "activation": "exact-erf GELU",
+  "deterministic": true,
+  "trainable_parameters": 246532,
+  "dense_multiply_accumulates": 245760,
+  "uncompressed_parameter_bytes": 986128,
+  "actor_sha256": "41810904134cfa494049a8e1f1a68b55dbb0c775fae1e7542e2b66cd4d5f1aa2",
+  "verification_sha256": "5d6cb4140ca8ccc18b41e08cb13d51d9fdc32e18bd4129b02b3ef3d81e227e27",
+  "training_frequency_hz": 10.0,
+  "training_control_mapping": {
+    "human_steering_full_scale_rad": 3.490658504,
+    "agent_steering_full_scale_rad": 3.490658504,
+    "brake_full_scale": 1600.0,
+    "exclude_saturated_human_controls": true
+  },
+  "source": {
+    "checkpoint": "hdsac_models/straight_path100_200deg_transfer/hdsac_straight_200deg.pt",
+    "checkpoint_sha256": "1d97a444beac141b15160d2b182fae9c2a6296fc1bffacf8cd1bf7a763e8796a",
+    "session": "hdsac_skills/straight_path100_phuoc10_smooth_v1/20260721_171217",
+    "session_final_checkpoint_sha256": "831eceb201b5bfc0eccd7ec047a5ab010f11ee421b01ebe632626d716c5b5354",
+    "final_actor_identical": true,
+    "session_optimizer_updates": 0,
+    "checkpoint_action_scaling_field": null,
+    "recorded_policy_deterministic": false,
+    "actor_source_sha256": "19a12e02272184fd0dc551583af990bfe48249323df366480f72e741b4cb8ed6"
+  },
+  "runtime_scope": "frozen deterministic mean actor; recorded session used stochastic actions",
+  "target_hardware_tested": false
+}
